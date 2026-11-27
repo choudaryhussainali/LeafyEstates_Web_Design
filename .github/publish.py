@@ -1,7 +1,7 @@
 """Build the public preview.
 Only PUBLISH pages are shown in full. Every other page is replaced by a
 branded "under construction" page with the same file name, so all links work."""
-import glob, json, os, shutil, urllib.request
+import glob, os, shutil
 
 OUT = '_site'
 PUBLISH = ['index.html', 'about-us.html', 'contact-us.html']
@@ -55,26 +55,7 @@ for p in pages:
     else:
         open(os.path.join(OUT, p), 'w', encoding='utf-8').write(UC)
 
-# Pull every generated photo / icon into the published site so nothing hotlinks.
-def fetch(url, dest):
-    os.makedirs(os.path.dirname(dest), exist_ok=True)
-    try:
-        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-        with urllib.request.urlopen(req, timeout=60) as r, open(dest, 'wb') as f:
-            f.write(r.read())
-        return True
-    except Exception as e:
-        print('  failed', dest, e)
-        return False
-img = os.path.join(OUT, 'assets', 'img')
-ok = 0
-for name, url in json.load(open('_build/images.json')).items():
-    ext = url.rsplit('.', 1)[-1]
-    dest = os.path.join(img, 'icons', name[4:] + '.png') if name.startswith('i3d_') else os.path.join(img, 'photos', f'{name}.{ext}')
-    ok += fetch(url, dest)
-for d, k in [('clientmoneyprotect.co.uk','cmp'),('tpos.co.uk','tpo'),('www.propertymark.co.uk','propertymark'),('ico.org.uk','ico'),('rightmove.co.uk','rightmove'),('zoopla.co.uk','zoopla'),('onthemarket.com','onthemarket')]:
-    ok += fetch(f'https://www.google.com/s2/favicons?domain={d}&sz=128', os.path.join(img, 'accred', k + '.png'))
-print('Images downloaded:', ok)
+
 open(os.path.join(OUT, '.nojekyll'), 'w').close()
 print('Full pages:', ', '.join(PUBLISH))
 print('Under construction:', len([p for p in pages if p not in PUBLISH]))

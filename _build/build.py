@@ -4,12 +4,11 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else '..'
 IMG = json.load(open(os.path.join(os.path.dirname(__file__), 'images.json')))
 
 def img(name, alt='', cls='', extra=''):
-    url = IMG[name]; ext = url.rsplit('.', 1)[-1]
     c = f' class="{cls}"' if cls else ''
-    return f'<img src="assets/img/photos/{name}.{ext}" data-cdn="{url}" alt="{alt}"{c} loading="lazy" {extra}>'
+    return f'<img src="assets/img/photos/{name}.webp" alt="{alt}"{c} loading="lazy" decoding="async" {extra}>'
 
 def src(name):
-    url = IMG[name]; return f'assets/img/photos/{name}.{url.rsplit(".",1)[-1]}'
+    return f'assets/img/photos/{name}.webp'
 
 # ---------- icons ----------
 P = {
@@ -83,7 +82,7 @@ def head(title, desc):
 <link rel="icon" type="image/png" href="assets/img/logo/emblem-blue.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=4.6">
+<link rel="stylesheet" href="assets/css/style.css?v=4.7">
 <script>/* Use local photo if present, otherwise load the Higgsfield CDN copy */
 document.addEventListener('error',function(e){{var t=e.target;if(t.tagName==='IMG'&&t.dataset.cdn&&!t.dataset.f){{t.dataset.f=1;t.src=t.dataset.cdn}}}},true);</script>
 </head>
@@ -139,7 +138,7 @@ def header(active='', transparent=False):
 ACCRED=[('clientmoneyprotect.co.uk','cmp','Client Money Protect','Member'),('tpos.co.uk','tpo','The Property Ombudsman','Redress scheme'),('www.propertymark.co.uk','propertymark','Propertymark','Member'),('ico.org.uk','ico','ICO','Registered'),('rightmove.co.uk','rightmove','Rightmove','Portal'),('zoopla.co.uk','zoopla','Zoopla','Portal'),('onthemarket.com','onthemarket','OnTheMarket','Portal')]
 def fav(d): return f'https://www.google.com/s2/favicons?domain={d}&sz=128'
 def accred_row(light=False):
-    items=''.join(f'<div class="acc acc-logo"><span class="acc-i"><img src="assets/img/accred/{k}.png" data-cdn="{fav(d)}" alt="{a} logo" width="34" height="34" loading="lazy"></span><span><strong>{a}</strong><small>{b}</small></span></div>' for d,k,a,b in ACCRED)
+    items=''.join(f'<div class="acc acc-logo"><span class="acc-i"><img src="assets/img/accred/{k}.png" alt="{a} logo" width="34" height="34" loading="lazy"></span><span><strong>{a}</strong><small>{b}</small></span></div>' for d,k,a,b in ACCRED)
     return f'<div class="accred{" light" if light else ""}">{items}</div>'
 
 def footer():
@@ -173,7 +172,7 @@ def footer():
 <nav class="mbar" aria-label="Quick actions"><a href="{TEL}">{ic('phone')}Call</a><a href="{WA}">{ic('wa')}WhatsApp</a><a href="property-search.html">{ic('search')}Properties</a><a class="val" href="book-a-valuation.html">{ic('home')}Valuation</a></nav>
 <button class="to-top" type="button" aria-label="Back to top"><svg class="tt-ring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" class="tt-track"/><circle cx="28" cy="28" r="26" class="tt-prog"/></svg><svg class="tt-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></button>
 <div class="proto-flag">Design prototype · <b>v1</b></div>
-<script src="assets/js/main.js?v=4.6"></script>
+<script src="assets/js/main.js?v=4.7"></script>
 </body></html>'''
 
 def page(fname, title, desc, body, active='', transparent=True):
@@ -402,13 +401,13 @@ home = f'''
 <section class="split">
   <div class="split-text"><span class="eyebrow">Our services</span>
     <ul class="svc-list" data-swap="#svcimg">
-      <li><a href="lettings.html" data-img="{src('living')}" data-cdn="{IMG['living']}">Lettings &amp; management {A}</a></li>
-      <li><a href="hmo.html" data-img="{src('hmo')}" data-cdn="{IMG['hmo']}">HMO management {A}</a></li>
-      <li><a href="serviced-accommodation.html" data-img="{src('serviced')}" data-cdn="{IMG['serviced']}">Serviced accommodation {A}</a></li>
-      <li><a href="guaranteed-rent.html" data-img="{src('keys')}" data-cdn="{IMG['keys']}">Guaranteed rent {A}</a></li>
-      <li><a href="sales.html" data-img="{src('sales')}" data-cdn="{IMG['sales']}">Residential sales {A}</a></li>
-      <li><a href="book-a-valuation.html" data-img="{src('manager')}" data-cdn="{IMG['manager']}">Free valuations {A}</a></li>
-      <li><a href="other-services.html" data-img="{src('office')}" data-cdn="{IMG['office']}">Investment &amp; other services {A}</a></li>
+      <li><a href="lettings.html" data-img="{src('living')}">Lettings &amp; management {A}</a></li>
+      <li><a href="hmo.html" data-img="{src('hmo')}">HMO management {A}</a></li>
+      <li><a href="serviced-accommodation.html" data-img="{src('serviced')}">Serviced accommodation {A}</a></li>
+      <li><a href="guaranteed-rent.html" data-img="{src('keys')}">Guaranteed rent {A}</a></li>
+      <li><a href="sales.html" data-img="{src('sales')}">Residential sales {A}</a></li>
+      <li><a href="book-a-valuation.html" data-img="{src('manager')}">Free valuations {A}</a></li>
+      <li><a href="other-services.html" data-img="{src('office')}">Investment &amp; other services {A}</a></li>
     </ul></div>
   <div class="split-media">{img('living','Leafy Estates services','','id="svcimg"')}</div>
 </section>
