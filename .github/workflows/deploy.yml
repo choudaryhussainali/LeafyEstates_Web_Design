@@ -25,11 +25,8 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Prepare site
-        run: |
-          mkdir -p _site
-          rsync -a --exclude '.git' --exclude '.github' --exclude '_build' --exclude '_site' --exclude 'get-photos.bat' ./ _site/
-          touch _site/.nojekyll
+      - name: Prepare site (homepage, about, contact only)
+        run: python3 .github/publish.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

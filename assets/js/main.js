@@ -68,6 +68,9 @@
     const upd=()=>{const h=document.documentElement.scrollHeight-innerHeight,y=scrollY;tt.classList.toggle('show',y>500);if(prog)prog.style.strokeDashoffset=C-(h>0?y/h:0)*C};
     upd();addEventListener('scroll',upd,{passive:true});tt.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}))}
 
+  // Preview build: unpublished pages do nothing when clicked
+  $$('a[data-soon]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+
   // Year
   $$('[data-year]').forEach(y=>y.textContent=new Date().getFullYear());
 })();
