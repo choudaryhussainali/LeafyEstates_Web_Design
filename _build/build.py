@@ -136,7 +136,7 @@ def header(active='', transparent=False):
 </div>
 '''
 
-ACCRED=[('clientmoneyprotect.co.uk','cmp','Client Money Protect','Member'),('tpos.co.uk','tpo','The Property Ombudsman','Redress scheme'),('propertymark.co.uk','propertymark','Propertymark','Member'),('ico.org.uk','ico','ICO','Registered'),('rightmove.co.uk','rightmove','Rightmove','Portal'),('zoopla.co.uk','zoopla','Zoopla','Portal'),('onthemarket.com','onthemarket','OnTheMarket','Portal')]
+ACCRED=[('clientmoneyprotect.co.uk','cmp','Client Money Protect','Member'),('tpos.co.uk','tpo','The Property Ombudsman','Redress scheme'),('www.propertymark.co.uk','propertymark','Propertymark','Member'),('ico.org.uk','ico','ICO','Registered'),('rightmove.co.uk','rightmove','Rightmove','Portal'),('zoopla.co.uk','zoopla','Zoopla','Portal'),('onthemarket.com','onthemarket','OnTheMarket','Portal')]
 def fav(d): return f'https://www.google.com/s2/favicons?domain={d}&sz=128'
 def accred_row(light=False):
     items=''.join(f'<div class="acc acc-logo"><span class="acc-i"><img src="assets/img/accred/{k}.png" data-cdn="{fav(d)}" alt="{a} logo" width="34" height="34" loading="lazy"></span><span><strong>{a}</strong><small>{b}</small></span></div>' for d,k,a,b in ACCRED)

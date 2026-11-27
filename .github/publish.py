@@ -72,7 +72,7 @@ for name, url in json.load(open('_build/images.json')).items():
     ext = url.rsplit('.', 1)[-1]
     dest = os.path.join(img, 'icons', name[4:] + '.png') if name.startswith('i3d_') else os.path.join(img, 'photos', f'{name}.{ext}')
     ok += fetch(url, dest)
-for d, k in [('clientmoneyprotect.co.uk','cmp'),('tpos.co.uk','tpo'),('propertymark.co.uk','propertymark'),('ico.org.uk','ico'),('rightmove.co.uk','rightmove'),('zoopla.co.uk','zoopla'),('onthemarket.com','onthemarket')]:
+for d, k in [('clientmoneyprotect.co.uk','cmp'),('tpos.co.uk','tpo'),('www.propertymark.co.uk','propertymark'),('ico.org.uk','ico'),('rightmove.co.uk','rightmove'),('zoopla.co.uk','zoopla'),('onthemarket.com','onthemarket')]:
     ok += fetch(f'https://www.google.com/s2/favicons?domain={d}&sz=128', os.path.join(img, 'accred', k + '.png'))
 print('Images downloaded:', ok)
 open(os.path.join(OUT, '.nojekyll'), 'w').close()
