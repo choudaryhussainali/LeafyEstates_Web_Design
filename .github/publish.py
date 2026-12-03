@@ -4,7 +4,7 @@ branded "under construction" page with the same file name, so all links work."""
 import glob, os, shutil
 
 OUT = '_site'
-PUBLISH = ['index.html', 'about-us.html', 'contact-us.html']
+PUBLISH = sorted(glob.glob('*.html'))  # all pages live
 
 UC = '''<!doctype html>
 <html lang="en"><head>
