@@ -594,11 +594,11 @@ fees = f'''{phero('Clear, simple <em class="accent">landlord fees</em>','No hidd
   <div class="hmo-note">{icd('users')}<p><strong>HMO landlords:</strong> HMO management is available under all three packages. <a href="contact-us.html">Contact us for HMO rates.</a></p></div>
   <p class="muted" style="font-size:.86rem;margin-top:22px">Leafy Estates is a member of the [redress scheme] and [client money protection scheme]. {PH('Scheme names &amp; certificates to confirm')}</p>
 </div></section>
-<!-- Schedule of Additional Landlord Fees: hidden until Leafy sends the figures. Remove the hidden attribute once filled in. -->
-<section class="section bg-cream" id="additional-fees" hidden><div class="wrap">
+<!-- Schedule of Additional Landlord Fees: prices TBC until Leafy sends the figures. -->
+<section class="section bg-cream" id="additional-fees"><div class="wrap">
   <div class="sec-head"><div><span class="eyebrow">One-off charges</span><h2 class="h2">Schedule of additional <em class="accent">landlord fees</em></h2><p class="lead">All prices include VAT.</p></div></div>
   <div class="table-scroll"><table class="fee-table"><thead><tr><th>Service</th><th>Price (inc. VAT)</th></tr></thead><tbody>
-    {''.join(f'<tr><td>{x}</td><td>To be confirmed</td></tr>' for x in ['Inventory and check-in','Check-out report','Energy Performance Certificate (EPC)','Gas safety certificate','Electrical installation condition report (EICR)','Deposit registration (Tenant Find &amp; Rent Collection)','Tenancy renewal','Serving notices'])}
+    {''.join(f'<tr><td>{x}</td><td>TBC</td></tr>' for x in ['Inventory and check-in','Check-out report','Energy Performance Certificate (EPC)','Gas safety certificate','Electrical installation condition report (EICR)','Deposit registration (Tenant Find &amp; Rent Collection)','Tenancy renewal','Serving notices'])}
   </tbody></table></div>
 </div></section>
 {faq_block([('Is VAT included?',f'Every fee is shown both ways. Tenant Find &amp; Rent Collection is {PRICE_TF[0]} including VAT ({PRICE_TF[1]}) and Fully Managed is {PRICE_FM[0]} including VAT ({PRICE_FM[1]}), calculated on the monthly rent.'),('How is Guaranteed Rent priced?','Guaranteed Rent is priced on application, based on the property, its location and the length of the agreement. <a href="contact-us.html" style="text-decoration:underline">Request a quote</a> and we&rsquo;ll come back to you.'),('Do you manage HMOs?','Yes. HMO management is available under all three packages. Contact us for HMO rates.'),('Can I change package later?','Yes. You can move between packages at any time with notice.'),('Where are the tenant fees?','Fees for tenants are set by the Tenant Fees Act 2019 and are listed on our <a href="tenants.html#tenant-fees" style="text-decoration:underline">tenants page</a>.')], bg='bg-cream')}
