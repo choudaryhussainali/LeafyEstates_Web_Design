@@ -864,3 +864,4 @@ em.accent,.accent{font-family:"Playfair Display",Georgia,serif !important;font-s
 .article-body .sources li{font-size:.92rem}
 .article-side{position:sticky;top:110px}
 @media (max-width:980px){.article-grid{grid-template-columns:1fr}.article-side{position:static}}
+.phero h1.article-h1{max-width:30ch;font-size:clamp(1.9rem,3.3vw,2.9rem)}
