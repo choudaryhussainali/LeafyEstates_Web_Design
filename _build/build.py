@@ -261,7 +261,6 @@ def footer():
 <a class="wa-float" href="{WA_MSG}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><img src="assets/img/social/whatsapp.png" alt="" width="60" height="60"></a>
 <div class="proto-flag">Design prototype · <b>v1</b></div>
 <script src="assets/js/main.js?v=4.8"></script>
-{NESTI}
 </body></html>'''
 
 def page(fname, title, desc, body, active='', transparent=True, extra_head=''):
@@ -408,7 +407,6 @@ def contact_block(bg='bg-cream', id_=''):
     <div class=\"ci-row\"><span class="ci-img"><img src="assets/img/topbar/phone.svg" alt="" width="24" height="24"></span><div><small>Phone &amp; WhatsApp</small><a href="{TEL}">{PHONE}</a></div></div>
     <div class=\"ci-row\"><span class="ci-img"><img src="assets/img/topbar/mail.svg" alt="" width="24" height="24"></span><div><small>Email</small><a href="mailto:{EMAIL}">{EMAIL}</a></div></div>
     <div class=\"ci-row\"><span class="ci-img"><img src="assets/img/topbar/clock.svg" alt="" width="24" height="24"></span><div><small>Opening hours</small><div class="hours"><span>Mon – Fri</span><span>9.00am – 5.30pm</span><span>Saturday</span><span>9.00am – 12.30pm</span><span>Sunday</span><span>Closed</span></div></div></div>
-    <button type="button" class="btn btn-sage" data-nesti-open style="margin-top:26px">{ic('chat')} Chat with us</button>
   </div>
   <form class="contact-form" data-demo><h3>Send us a message</h3><p class="muted" style="font-size:.92rem">We reply within one working day.</p>
     <div class="grid-2f"><div class="field"><label>Name</label><input required placeholder="Your name"></div><div class="field"><label>Phone</label><input placeholder="07..."></div></div>
@@ -751,7 +749,6 @@ detail = f'''<section class="bg-cream" style="padding:36px 0 0"><div class="wrap
     <form data-demo style="margin-top:18px"><div class="field"><label>Name</label><input required></div><div class="field"><label>Phone</label><input required></div><div class="field"><label>Email</label><input type="email" required></div><div class="field"><label>Preferred viewing time</label><input placeholder="e.g. Saturday morning"></div>
     <button class="btn btn-primary" type="submit" style="width:100%">Book a viewing {A}</button></form>
     <div class="btn-row" style="margin-top:12px"><a class="btn btn-ghost btn-sm" style="flex:1" href="{TEL}">{ic('phone')} Call</a><a class="btn btn-ghost btn-sm" style="flex:1" href="{WA_MSG}" target="_blank" rel="noopener">{ic('wa')} WhatsApp</a></div>
-    <button type="button" class="btn btn-line btn-sm" data-nesti-open style="width:100%;margin-top:10px">{ic('chat')} Chat with us</button>
   </aside>
 </div></div></section>
 {props_section('Similar <em class="accent">properties</em>', PROPS[1:4], 'bg-white', 'You may also like')}
@@ -838,19 +835,19 @@ about = f'''{phero('Life is where <em class="accent">the home is</em>','Leafy Es
 page('about-us.html','About Leafy Estates | Letting Agents in South Harrow','Independent letting and estate agency in South Harrow. Meet the team behind Leafy Estates.', about, 'about', True)
 
 # ---- Contact ----
-contact = f'''{phero('Get in <em class="accent">touch</em>','Call, WhatsApp, email or chat with us online. We&rsquo;re here six days a week.',['Contact'],None,False,'Contact us')}
+contact = f'''{phero('Get in <em class="accent">touch</em>','Call, WhatsApp or email us. We&rsquo;re here six days a week.',['Contact'],None,False,'Contact us')}
 <section class="bg-cream" style="padding-bottom:clamp(72px,10vw,120px)"><div class="wrap">
   <div class="stats" style="margin-bottom:28px">
     <a class="stat" href="{TEL}">{icd('phone','style=\"width:30px;height:26px;color:var(--sage-600)"')}<div class="n" style="font-size:1.5rem;margin-top:14px">{PHONE}</div><p>Call us</p></a>
     <a class="stat" href="{WA_MSG}" target="_blank" rel="noopener">{icd('wa','style=\"width:30px;height:26px;color:var(--sage-600)"')}<div class="n" style="font-size:1.5rem;margin-top:14px">WhatsApp</div><p>{PHONE}</p></a>
     <a class="stat" href="mailto:{EMAIL}">{icd('mail','style=\"width:30px;height:26px;color:var(--sage-600)"')}<div class="n" style="font-size:1.2rem;margin-top:14px;word-break:break-all">{EMAIL}</div><p>Email us</p></a>
-    <button type="button" class="stat stat-btn" data-nesti-open>{icd('chat','style=\"width:30px;height:26px;color:var(--sage-600)"')}<div class="n" style="font-size:1.5rem;margin-top:14px">Chat with us</div><p>Ask our online assistant</p></button>
+    <div class="stat">{icd('clock','style=\"width:30px;height:26px;color:var(--sage-600)"')}<div class="n" style="font-size:1.5rem;margin-top:14px">Mon–Sat</div><p>Mon–Fri 9–5.30 · Sat 9–12.30</p></div>
   </div>
 </div>
 {contact_block('bg-cream').replace('class="section bg-cream"','class="bg-cream"',1)}
 </section>
 '''
-page('contact-us.html','Contact Leafy Estates | 0208 150 1988 | South Harrow','Contact Leafy Estates in Harrow. Call or WhatsApp 0208 150 1988, email enquiries@leafyestates.co.uk or chat with us online.', contact, 'contact', False)
+page('contact-us.html','Contact Leafy Estates | 0208 150 1988 | South Harrow','Contact Leafy Estates in Harrow. Call or WhatsApp 0208 150 1988, email enquiries@leafyestates.co.uk.', contact, 'contact', False)
 
 # ---- Guides ----
 guides = f'''{phero('Guides <em class="accent">&amp; news</em>','Practical advice for landlords and tenants in Harrow and North West London.',['Guides'],None,False,'Guides')}

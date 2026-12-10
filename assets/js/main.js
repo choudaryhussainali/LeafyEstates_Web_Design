@@ -71,9 +71,6 @@
   // Preview build: unpublished pages do nothing when clicked
   $$('a[data-soon]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
 
-  // Chat buttons: Nesti handles [data-nesti-open]; fall back to the contact page if the widget hasn't loaded
-  $$('[data-nesti-open]').forEach(b=>b.addEventListener('click',()=>{if(!(window.Nesti&&typeof window.Nesti.open==='function')){location.href='contact-us.html'}else{window.Nesti.open()}}));
-
   // Year
   $$('[data-year]').forEach(y=>y.textContent=new Date().getFullYear());
 })();
