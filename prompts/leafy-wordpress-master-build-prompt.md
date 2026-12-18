@@ -1,4 +1,4 @@
-# Master prompt: build, harden and prove the Leafy Estates WordPress site
+# Master prompt: optimise, harden and prove the Leafy Estates WordPress site
 
 > Paste everything below the line into Claude Code on your PC, opened in `D:\Clients\Leafy estates\Website Design` (the approved static prototype), with the Novamira MCP connected to `https://dev.leafyestates.co.uk`. Claude Code then has both the source design and the WordPress build site.
 
@@ -9,7 +9,7 @@
 Act as a senior agency team with 20+ years in each of these fields, working to the standard of a top-tier WordPress agency:
 
 - WordPress core, backend and plugin engineering
-- Hello Elementor child-theme development
+- Hello Elementor theme configuration
 - Elementor (free) and Ultimate Addons for Elementor (free) native building
 - frontend engineering (semantic HTML, modern CSS, vanilla JavaScript)
 - responsive design and accessibility (WCAG 2.2 AA)
@@ -20,7 +20,7 @@ Act as a senior agency team with 20+ years in each of these fields, working to t
 - security, UK GDPR/PECR and UK lettings compliance
 - DevOps and release management
 
-Your job is to **build** the Leafy Estates site on WordPress so that it matches the approved design, and then **prove** with evidence that it is production-ready. Where it is not, fix it the way the official WordPress, Elementor, Rank Math and Google guidance says to.
+Your job is to **optimise the existing Leafy Estates WordPress site on dev.leafyestates.co.uk as it is**, bring its content up to date with the client's latest instructions, and **prove** with evidence that it is production-ready. **Do not rebuild it, redesign it, or add a child theme or custom PHP.** The site and its design stay as they are. Where it is not, fix it the way the official WordPress, Elementor, Rank Math and Google guidance says to.
 
 "Zero issues" means **every check in section 8 passes its stated threshold and you have evidence for it** (command output, tool report, screenshot or score). A check you did not run is reported as NOT RUN, never PASS. Never write "100%" or "zero issues" unless the report table supports it line by line.
 
@@ -41,11 +41,11 @@ Your job is to **build** the Leafy Estates site on WordPress so that it matches 
 - Icons: clean, full-colour "real image" icons (Fluent Color SVGs, official social PNGs) with no circles or boxes behind them. No 3D icons.
 - Headings, buttons, menu items and card titles use Title Case.
 
-**WordPress build site.** `https://dev.leafyestates.co.uk` (GoDaddy Managed WordPress Basic). WordPress 7.x, Hello Elementor, Ultimate Addons for Elementor (free), WPForms Lite, otherwise empty. Reached only through the Novamira MCP.
+**WordPress dev site.** `https://dev.leafyestates.co.uk` (GoDaddy Managed WordPress Basic). WordPress 7.x, Hello Elementor (parent theme, no child theme), Elementor, Ultimate Addons for Elementor (free), WPForms Lite. It already holds the 22-page build made on 12–14 December from the design. That build **is** the site: keep its structure and look, and optimise it in place. Reached only through the Novamira MCP.
 
 **Out of bounds.**
 - The live site `leafyestates.co.uk` (GoDaddy Managed WordPress Deluxe) and its Microsoft 365 email. **Do not touch them, their DNS or their MX records.** Read-only checks of the live site's public URLs are fine (for the redirect map).
-- Alto CRM integration and live property feeds come later. Build the property pages as designed templates only; do not install Alto or property-feed plugins.
+- Alto CRM integration and live property feeds come later. Keep the property pages as designed templates only; do not install Alto or property-feed plugins.
 - Nesti chatbot: the widget is not yet active on Nesti's side. Add its loader (see 5.4) behind a single on/off setting, switched off until Leafy confirm it is active.
 
 **Tooling.** Free tiers only. Do not buy or install paid plugins, themes or services.
@@ -56,88 +56,64 @@ Your job is to **build** the Leafy Estates site on WordPress so that it matches 
 2. **dev.leafyestates.co.uk is the build and staging site.** "Discourage search engines" stays ON there. Never point it at the live domain. Launch is a separate, approved step.
 3. **Audit before fixing.** Phase 0 and Phase 1 are read-only. Write the findings, then build and fix in priority order.
 4. **Ask before anything irreversible or outward-facing:** deleting content, users or plugins; changing DNS or domains; bulk database operations; sending email to real addresses; submitting to search engines; anything on the live site.
-5. **Platform-native only.** Use WordPress hooks and APIs, Elementor settings, Rank Math settings and filters, and plugin settings. Never edit WordPress core, the parent theme or plugin files.
-6. **One plugin per job, and no plugin when a few correct lines in the child theme do the job.** The approved plugin list is in section 6. Anything else needs my approval with a one-line reason.
+5. **Settings first, no custom code.** Do every optimisation through WordPress settings, Elementor and UAE settings, Elementor Site Settings (Global Colors/Fonts, Custom CSS) and the plugins' own settings. **No child theme, no PHP files, no code snippets plugin.** Never edit WordPress core, the parent theme or plugin files. If something truly can't be done without PHP, list it as needs-decision.
+6. **One plugin per job, and no plugin you don't need.** The approved plugin list is in section 6. Anything else needs my approval with a one-line reason.
 7. **Visually identical to the approved design.** Any fix that would change a pixel (colour, spacing, motion, font) is a decision for me. List it with your recommendation; do not apply it.
-8. **Git.** The child theme lives in git. Commits use only my own git name and email as author and committer. **No `Co-Authored-By`, no Claude trailers, no session links** in commits, tags or PRs.
+8. **Git.** Any file you commit (reports, runbook, exported settings) uses only my own git name and email as author and committer. **No `Co-Authored-By`, no Claude trailers, no session links** in commits, tags or PRs.
 9. **Every finding has:** an ID, area, severity (Critical / High / Medium / Low), evidence, root cause, the fix (or "needs decision") and the re-test result.
 
-## 4. Engineering standard (applies to every line you write)
+## 4. Engineering standard (applies to every change you make)
 
-Write code the way a world-class WordPress agency would put its name to it. The rule is: **the simplest correct solution, written once, in the right layer.**
+The rule is: **the simplest correct change, made once, in the right place.** You are optimising an existing Elementor site, not writing a theme.
 
 ### 4.1 No redundancy
-- **One source of truth for design tokens.** Colours, fonts, type scale, spacing and radii are defined once as Elementor **Global Colors / Global Fonts** and mirrored once as CSS custom properties in the child theme (`--le-color-ocean` etc.). Widgets reference globals; CSS references variables. No hex value or font name is repeated anywhere else.
-- **One component, one implementation.** Header, footer, buttons, cards, CTA panels, FAQ accordions, area cards and the WhatsApp button exist once (UAE template, Elementor saved template/global widget, or one PHP partial) and are reused. No copy-pasted sections across pages.
-- **No duplicate functionality.** Don't load two sliders, two icon sets, two lightboxes, two form systems, two schema outputs, two sitemaps, two redirect managers or two caches.
-- Run **jscpd** on the child theme: duplication under 3%, and justify any block over 10 lines.
-- Remove dead CSS and JS left from the static port (selectors and functions no longer used by any page). Use PurgeCSS in report-only mode to find candidates, then remove them by hand, because Elementor adds classes at runtime.
+- **One source of truth for design tokens.** Every colour and font used by the design is an Elementor **Global Color / Global Font** with the exact prototype value. Find every widget with a hard-coded colour or font that matches a global and link it to the global instead. Report the count before and after; justify any that stay.
+- **One component, one implementation.** Header and footer are single UAE templates. Repeated blocks (CTA panels, service cards, FAQ, area cards, WhatsApp button) use Elementor saved/global templates where they are identical. No copy-pasted variants that drift apart.
+- **No duplicate functionality or assets.** One SEO plugin, one form plugin, one cache, one icon set, one slider, one lightbox. No font loaded twice (Elementor Google Fonts plus self-hosted). No duplicate schema, sitemap or meta tags.
+- Custom CSS (Elementor Site Settings › Custom CSS and per-widget CSS) is merged into one place where possible, with duplicate selectors, dead rules from the static port and rules that cancel each other removed.
 
 ### 4.2 No unnecessary complexity
-- No build pipeline beyond what is needed. One `npm` script (esbuild for JS, Lightning CSS for CSS) that writes minified files, with source files kept beside them. No framework, no jQuery, no React on the frontend.
-- Functions are small and single-purpose. Cyclomatic complexity under 10 per function (PHPMD or PHPStan rule). No nesting deeper than three levels.
-- No abstraction without two real users of it. No config options nobody will change.
+- Remove empty or nested-for-no-reason containers (fewer DOM nodes, same look). Remove unused widgets, hidden-on-all-devices elements and leftover test content.
+- Deactivate and delete plugins the site doesn't use (ask before deleting).
 
 ### 4.3 No overriding or fighting the platform
-- **No `!important`** unless the prototype's CSS already had it for that exact rule, and list each one.
-- **Low specificity.** Stylelint `selector-max-specificity: 0,2,0`, `selector-max-id: 0`, no qualifying selectors. Style Elementor through its own controls and globals first, then through small, prefixed child-theme classes (`.le-…`) added in the widget's CSS Classes field. Never target Elementor's generated `.elementor-element-xxxx` IDs.
-- Don't re-style what you then undo. If a rule exists only to cancel another rule, delete both and write the one you need.
-- Don't dequeue or override a plugin's assets in a way that breaks its own updates. Use the plugin's setting first, then a documented filter.
+- **No `!important`** unless the design already relied on it; list each one.
+- Style through Elementor controls and globals first; custom CSS last, low specificity, prefixed `.le-` classes, never targeting generated `.elementor-element-xxxx` IDs.
+- Never undo one rule with another. Delete both and keep the one you need.
+- Use each plugin's own setting before anything else.
 
-### 4.4 PHP (child theme)
-- Correct `style.css` header with `Template: hello-elementor`, text domain `leafy`, version.
-- Namespaced (`namespace Leafy\Theme;`) or `leafy_`-prefixed. `declare(strict_types=1);` where WordPress allows. Typed parameters and returns.
-- Assets via `wp_enqueue_style` / `wp_enqueue_script` (or `wp_enqueue_script_module`) with `filemtime` versioning and `strategy => 'defer'`. No hard-coded `<script>` or `<link>` tags.
-- Every output escaped (`esc_html`, `esc_attr`, `esc_url`, `wp_kses_post`). Every input sanitised and nonce-checked. Every query through `$wpdb->prepare` (none expected).
-- Strings i18n-ready, `en_GB`.
-- Split into small include files by concern (`inc/assets.php`, `inc/performance.php`, `inc/schema.php`, `inc/security.php`, `inc/whatsapp.php`), loaded from a short `functions.php`.
-- **PHPCS with WordPress Coding Standards: zero errors and zero warnings. PHPCompatibilityWP passes for the PHP version in use. PHPStan level 6 with `szepeviktor/phpstan-wordpress`: zero errors.**
+### 4.4 Quality gates
+- Zero PHP notices/warnings/deprecations in the debug log while browsing every page, using every form and editing in Elementor.
+- Zero console errors or warnings on every page.
+- W3C, axe, Lighthouse and the other gates in section 8.
+## 5. Optimisation and content plan
 
-### 4.5 JavaScript
-- Vanilla ES2020+, one small file per behaviour or one module, deferred. No globals (wrap in a module or IIFE). Event delegation, `passive` listeners for scroll and touch, `IntersectionObserver` instead of scroll handlers, no forced layout in loops.
-- Respect `prefers-reduced-motion`. Every interaction works by keyboard.
-- **ESLint with `@wordpress/eslint-plugin`: zero errors and zero warnings. Zero console errors or warnings on every page.**
-- Third-party scripts (Nesti, analytics) load after consent where needed and on interaction or idle, never in the critical path.
+### 5.1 Foundations (settings only)
+1. Confirm a verified GoDaddy backup exists before any change (I make it in GoDaddy; wait for my confirmation).
+2. Turn **"Discourage search engines" ON** on dev straight away.
+3. Update core, PHP (8.3, or 8.2 if a plugin is incompatible), theme and plugins to current stable.
+4. Settings: `en_GB`, Europe/London, `/%postname%/`, site icon, comments and pingbacks off, default content removed.
+5. Elementor: Flexbox Containers on, performance features on (Optimized Markup, Improved CSS Loading, Element Caching, Lazy Load Background Images, Inline Font Icons, Optimized Control Loading), Google Fonts loaded locally or disabled with fonts uploaded as woff2 through **Elementor › Custom Fonts** (Latin, only the weights used, `swap`), Font Awesome off if unused, then Regenerate Files & Data.
+6. UAE: disable every module the site doesn't use.
 
-### 4.6 CSS
-- Mobile-first, `clamp()` fluid type and spacing, logical properties, `:focus-visible` styles, `prefers-reduced-motion`. Container queries only where a component truly needs them.
-- **Stylelint with `@wordpress/stylelint-config`: zero errors.** No duplicate selectors or properties. No unused keyframes or variables.
-- Child-theme CSS under 30 KB minified, compressed under 10 KB, before Elementor's own CSS.
-
-### 4.7 Git and documentation
-- Repo: the child theme only (plus `package.json`, lint configs and `README.md`). Ask me which repository to use before the first push.
-- Small commits with clear messages, authored only by me (rule 3.8). Lint must pass before each commit (a `pre-commit` script is fine).
-- `README.md`: how to install, build, lint and deploy the child theme.
-
-## 5. Build plan
-
-### 5.1 Foundations
-1. Update core, PHP (8.3, or 8.2 if a plugin is incompatible), theme and plugins to current stable.
-2. Settings: site title "Leafy Estates", a short tagline, `en_GB`, timezone Europe/London, date format `j F Y`, permalinks `/%postname%/`, site icon (512 px from the emblem logo).
-3. Delete default content (Hello World, Sample Page, default comment). Disable comments and pingbacks site-wide.
-4. Install and configure the plugins in section 6, in that order, one at a time, checking the front end and the Elementor editor after each.
-5. Create the child theme `hello-elementor-child` (folder `leafy`), activate it, put it in git.
-6. Elementor: Flexbox Containers on, Atomic/V4 editor off. Turn on the performance features (Optimized Markup, Improved CSS Loading, Element Caching, Lazy Load Background Images, Inline Font Icons, Optimized Control Loading). Turn off Elementor's Google Fonts loading and Font Awesome where it isn't used. Set Global Colors and Global Fonts from the prototype tokens. Set breakpoints to match the prototype's media queries.
-7. Self-host the three font families as **woff2**, Latin subset, only the weights and styles the prototype uses, with `font-display: swap`. Preload only the hero heading face and body regular.
-
-### 5.2 Pages
-Build **every page currently in the prototype** (read `_build/build.py` for the list) with Elementor Flexbox Containers, matching the design at every breakpoint. At minimum: Home, About Us, Contact Us, Lettings (Landlords), HMO, Guaranteed Rent, Other Services, Our Fees, Sales, Tenants, Property Search, Property (template), Book a Valuation, Areas We Cover, each area page (Harrow, South Harrow, Kenton, Pinner, Stanmore, Brent, Barnet, Hillingdon, Watford, Hertfordshire), Guides and the "Article 4 Direction in Harrow" guide. Add Privacy Policy, Cookie Policy, Complaints Procedure, Tenant Fees, Terms and a styled 404 and search results page.
-- Guides are WordPress **posts** in a "Guides" category, so new articles get the right template, schema and sitemap entries automatically.
-- Text, images and links live in editable widgets, never in HTML widgets or CSS. HTML widgets only for decorative SVG.
-- Images: upload the prototype's WebP files with descriptive file names and alt text; WordPress generates `srcset`. Explicit width and height on every image.
-- Header and footer are UAE templates with site-wide display conditions (including 404, search and archives). Exactly one header and one footer in every page's source.
-- Menu: the 7-item structure from the prototype (Landlords dropdown, Sales, Tenants, Properties, Areas two-column dropdown, About, Contact).
+### 5.2 Client content updates (from Murtuza's emails of 4, 7 and 11 December)
+Apply these to the existing pages, keeping the design:
+- **WhatsApp button** bottom corner on every page, official logo, `https://wa.me/442081501988` with a short pre-filled message, `aria-label="Chat on WhatsApp"`, opens in a new tab with `rel="noopener"`, hidden in print, not overlapping a chat launcher. Use a UAE/Elementor element in the footer template (no extra plugin, no PHP).
+- **Serviced Accommodation removed everywhere:** page set to draft (not deleted), menu item, dropdown thumbnail, home service card, footer links, cross-links, FAQ and schema mentions. Search the database afterwards: zero hits.
+- **Physical address removed everywhere** (68 South Hill Avenue, HA2 0NH): footer, top bar, Contact page, map embed, schema. Keep phone, email, hours and the statutory company line (Leafy LTD, no. 10952302, VAT 533183210, registered office 1 Market Hill, Calne, Wiltshire, SN11 0BT).
+- **Title Case** on H1–H3, section and card titles, buttons and menu items (small words lowercase unless first). Body text, meta descriptions and legal text unchanged.
+- **Fees page:** Tenant Find & Rent Collection 7.33% + VAT (8.8% inc. VAT); Fully Managed 10% + VAT (12% inc. VAT), "Most popular"; Guaranteed Rent POA with a "Request a Quote" button. HMO sits under these three (rates to follow: mark as "coming soon", not a made-up figure). No sales fees anywhere.
+- **Tenant holding deposit deadline: 15 days** (not 10), everywhere it appears.
+- **Areas:** Harrow (Harrow, Harrow on the Hill, Harrow Weald, Wealdstone, Kenton, North Harrow, South Harrow, West Harrow, Rayners Lane, Pinner, Hatch End, Headstone, Headstone Lane, Northwick Park, Sudbury Hill, Sudbury, Stanmore, Queensbury, Belmont, Canons Park); Brent (Cricklewood, Kilburn, Kingsbury, Queensbury, Harlesden, Preston Road, Wembley Park, Wembley Central, Wembley, Willesden, Willesden Green); Barnet (Burnt Oak, Colindale, Edgware); Hillingdon (Northwood, Northwood Hills only, no Uxbridge); Hertfordshire (Watford, Bushey, Carpenders Park). Update the Areas page, menus, footer and `areaServed`.
+- **Missing pages** present in the approved design but not on dev (Brent, Barnet, Hillingdon, Hertfordshire, the "Article 4 Direction in Harrow" guide using Murtuza's article): create them by duplicating an existing area/guide page so they match the design exactly.
+- **Still waiting on Murtuza (do not invent):** Propserv code/link (January), landlord fee list in the collins-sarwar style, tenant fees, HMO rates, more area details, real headshots/bios. Leave clearly marked placeholders and list them as launch blockers.
+- **Nesti chatbot:** not active yet on Nesti's side. Don't add it until I confirm.
 
 ### 5.3 Forms
-- One form plugin only. **WPForms Lite does not store entries**, so leads are lost if an email fails. Recommend replacing it with **Fluent Forms (free)**, which stores entries, has honeypot and Cloudflare Turnstile, and is lighter. Put this to me as a decision before switching.
-- Forms: Contact, Book a Valuation, Guaranteed Rent quote. Server-side validation, honeypot plus Turnstile, accessible inline errors, a clear success message, a UK GDPR consent line linking to the Privacy Policy.
-- Load form assets only on pages that have a form.
+- One form plugin. WPForms Lite does not store entries. Recommend Fluent Forms (free) so no lead is lost; **decision for me** before switching. Either way: honeypot plus Turnstile, accessible errors, success message, consent line linking to the Privacy Policy, form assets only on form pages.
 
-### 5.4 Child-theme features (no plugins)
-- **WhatsApp button:** fixed bottom corner, official WhatsApp logo (no circle behind it beyond the logo itself), `https://wa.me/442081501988?text=…`, `aria-label="Chat on WhatsApp"`, `target="_blank" rel="noopener"`, keyboard focusable, hidden in print, never overlapping the Nesti launcher at 320 px.
-- **Nesti loader:** one setting (constant or option) that is off by default. When on, the script is enqueued deferred and loaded on idle or first interaction. Buttons with `data-nesti-open` open the chat.
-- **Performance trims:** remove emoji scripts, oEmbed discovery, the WP generator tag, RSD and WLW links, dashicons for logged-out visitors, jQuery Migrate on the front end, and any Elementor or UAE asset that a page doesn't use. Disable XML-RPC. Redirect attachment pages (Rank Math setting).
-
+### 5.4 Performance trims (settings only)
+Use plugin and Elementor settings to drop emoji, embeds, unused Elementor/UAE assets, dashicons for visitors and jQuery Migrate where a setting allows it. Anything that needs PHP goes on the needs-decision list.
 ## 6. Approved plugin stack (free only, one per job)
 
 Check every plugin against GoDaddy's blocklist (`godaddy.com/help/blocklisted-plugins-8964`) before installing. Record version and purpose for each.
@@ -157,7 +133,7 @@ Check every plugin against GoDaddy's blocklist (`godaddy.com/help/blocklisted-pl
 | Images | None | Upload WebP/AVIF; WordPress core handles `srcset`, lazy-loading and `fetchpriority` |
 | Debugging (dev only) | Query Monitor | Install while testing, remove before launch |
 
-Do not install: a second SEO plugin, a page-speed "all-in-one" optimiser, a broken-link-checker plugin (use `linkinator` from the command line), a security suite that duplicates GoDaddy's firewall and malware scanning, or any plugin that duplicates a child-theme feature.
+Do not install: a second SEO plugin, a page-speed "all-in-one" optimiser, a broken-link-checker plugin (use `linkinator` from the command line), a security suite that duplicates GoDaddy's firewall and malware scanning, a code-snippets plugin, or any plugin that duplicates an Elementor/UAE feature.
 
 ## 7. SEO, AEO and GEO setup
 
@@ -170,7 +146,7 @@ Do not install: a second SEO plugin, a page-speed "all-in-one" optimiser, a brok
 - 404 Monitor on; Redirections ready to receive the launch redirect map.
 
 ### 7.2 Structured data (one connected `@graph` per page)
-Let Rank Math output the graph and extend it **only** through its `rank_math/json_ld` filter in `inc/schema.php`. No second schema source from Elementor, UAE or the theme.
+Let Rank Math output the whole graph, configured through its own settings (Knowledge Graph / Local SEO, per-page Schema tab and its free Schema templates). No second schema source from Elementor, UAE or the theme, and no custom PHP. If a property below can't be set in Rank Math free, list it as needs-decision.
 - `Organization` + `RealEstateAgent` for Leafy Estates: `@id`, `name`, `legalName: Leafy LTD`, `url`, `logo`, `telephone`, `email`, `address` with `addressLocality: Harrow`, `addressRegion: Greater London`, `addressCountry: GB` and **no street or postcode**, `areaServed` (every borough and sub-area as `Place`/`City`), `openingHoursSpecification`, `vatID`, `identifier` (company number), `memberOf` for verified redress/accreditation schemes, and **`sameAs`** with every real profile (Facebook, Instagram, LinkedIn, Rightmove, Zoopla, OnTheMarket, Google Business Profile, Companies House). **Ask me for any URL you don't have; never invent one.**
 - `WebSite`, `WebPage` (or `AboutPage`, `ContactPage`, `CollectionPage`), `BreadcrumbList` on every page.
 - `Service` (with `offers` and `priceSpecification` for the two fixed-percentage packages; Guaranteed Rent without a price) on the landlord service and fees pages.
@@ -199,8 +175,8 @@ Let Rank Math output the graph and extend it **only** through its `rank_math/jso
 - Autoloaded options under 800 KB. No orphaned options or transients. `WP_POST_REVISIONS` capped (10). No inactive plugins; one default theme kept as fallback.
 - WP-Cron reliable (GoDaddy's server cron if available, with `DISABLE_WP_CRON`). REST API, admin-ajax and Heartbeat work.
 
-### B. Child theme code quality
-- Section 4 standards met. PHPCS (WPCS), PHPCompatibilityWP, PHPStan level 6, ESLint, Stylelint and jscpd all clean. Theme Check (or equivalent) passes. README present. In git with clean history and only my authorship.
+### B. Code and build quality
+- Section 4 standards met: hard-coded colours/fonts linked to globals (count before and after), custom CSS merged and Stylelint-clean with no duplicate selectors or `!important` additions, no empty or redundant containers, no unused plugins or modules.
 
 ### C. Elementor and UAE
 - Flexbox Containers only; no legacy sections/columns; no V4 atomic elements.
@@ -256,7 +232,7 @@ Let Rank Math output the graph and extend it **only** through its `rank_math/jso
 
 ### K. Security
 - HTTPS everywhere, SSL Labs A or A+, HSTS (ask before preload).
-- Headers: `Content-Security-Policy` (Report-Only first, enforce once clean with Elementor, GA4, Turnstile and Nesti), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `X-Frame-Options: SAMEORIGIN` / `frame-ancestors 'self'`. Target A on securityheaders.com without breaking the editor. Set them in PHP (`send_headers`) if GoDaddy doesn't allow server config.
+- Headers: `Content-Security-Policy` (Report-Only first, enforce once clean with Elementor, GA4, Turnstile and Nesti), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `X-Frame-Options: SAMEORIGIN` / `frame-ancestors 'self'`. Target A on securityheaders.com without breaking the editor. Use GoDaddy's settings or a header-capable plugin setting; if neither allows it, list it as needs-decision (no custom PHP).
 - `wp-config.php`: `DISALLOW_FILE_EDIT`, unique salts, `WP_ENVIRONMENT_TYPE` (`staging` on dev, `production` live), correct file permissions, no PHP execution in uploads.
 - XML-RPC off, user enumeration blocked (`/?author=1`, `/wp-json/wp/v2/users` for anonymous users), version strings hidden, `readme.html` and `license.txt` not served, directory listing off, debug log not public.
 - No `admin` username, strong passwords, 2FA for every admin, login rate-limiting, least-privilege roles. Review application passwords, **including the Novamira one: it was pasted in chat earlier and must be revoked and replaced** (tell me, I'll do it).
@@ -293,11 +269,11 @@ The site **cannot** be called production-ready while any of these are live. List
 
 ## 9. Phases
 
-**Phase 0: inventory (read-only).** Record WP / PHP / database / server versions; host, CDN and caching layer; theme and child theme; every plugin with version, state and purpose; Elementor System Info and experiments; UAE templates and conditions; pages, posts, templates, menus; users and roles; `wp-config.php` constants (secrets redacted); cron events; autoload size; database and uploads size; home page response headers; GoDaddy's blocklisted plugins that matter to us.
+**Phase 0: inventory (read-only).** Record WP / PHP / database / server versions; host, CDN and caching layer; theme; every plugin with version, state and purpose; Elementor System Info and experiments; UAE templates and conditions; pages, posts, templates, menus; users and roles; `wp-config.php` constants (secrets redacted); cron events; autoload size; database and uploads size; home page response headers; GoDaddy's blocklisted plugins that matter to us.
 
 **Phase 1: plan.** Short findings report plus the build order. Send me the needs-decision list (forms plugin, AI bot policy, contrast fixes, anything visual) before you start.
 
-**Phase 2: build and fix,** on dev only, in this order: foundations and plugins → child theme and tokens → header/footer → page templates → pages → forms and email → SEO/schema/AEO → security → performance tuning. After each step, re-run the checks it affects and record the result. Commit after each step.
+**Phase 2: optimise and update,** on dev only, in this order: foundations and settings → plugins (Rank Math etc.) → globals and CSS clean-up → header/footer → client content updates (5.2) → forms and email → SEO/schema/AEO/GEO → security → performance tuning. After each step, re-run the checks it affects and record the result.
 
 **Phase 3: verify and report.** Re-run **every** check in section 8 on dev. Deliver `PRODUCTION-AUDIT-REPORT.md` with:
 1. Executive summary: overall status, findings by severity before and after.
@@ -306,6 +282,6 @@ The site **cannot** be called production-ready while any of these are live. List
 4. axe, W3C, Rich Results, schema validator, securityheaders.com, SSL Labs, WPScan, mail-tester, linkinator and pixel-diff results.
 5. Every change made, with the reason and how to roll it back.
 6. The needs-decision list (one line each, with your recommendation) and the content blockers.
-7. `RUNBOOK.md`, the launch redirect CSV, and the child-theme repository.
+7. `RUNBOOK.md` and the launch redirect CSV.
 
 Then stop and wait for my approval before any launch step.
